@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rumah Sukan SMK SERI GOMBAK</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: magenta;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input {
+            padding: 10px;
+            width: 90%;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #d2b48c ;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>RUMAH SUKAN SMK SERI GOMBAK</h2>
+    <input type="number" id="studentNumber" placeholder="Enter your number">
+    <button onclick="checkTeam()">Check</button>
+    <div id="result"></div>
+</div>
+
+<script>
+function checkTeam() {
+    const reg = document.getElementById("studentNumber").value;
+
+    if (!/^\d{5}$/.test(reg)) {
+        document.getElementById("result").textContent =
+            "❌ Please enter a valid 5-digit registration number";
+        return;
+    }
+
+    const lastDigit = Number(reg.slice(-1));
+    let house = "";
+
+    if (lastDigit === 0 || lastDigit === 5) {
+        house = "🟩 Sina";
+    } else if (lastDigit === 1 || lastDigit === 6) {
+        house = "🟥 Hazem";
+    } else if (lastDigit === 2 || lastDigit === 7) {
+        house = "🟪 Rusyd";
+    } else if (lastDigit === 3 || lastDigit === 8) {
+        house = "🟦 Khaldun";
+    } else if (lastDigit === 4 || lastDigit === 9) {
+        house = "🟨 Razi";
+    }
+
+    document.getElementById("result").textContent =
+        "Your house is: " + house;
+}
+
+</script>
+
+</body>
+</html>
